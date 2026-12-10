@@ -1,65 +1,57 @@
 # How to Choose Your LLM?
-**How to choose the right large language model (for translation)**  </br>
 
-This guide is for beginners who want to use LLMs for translation.
+**A practical guide to large language models for translation**
 
-If it helps, please consider giving the repo a star. Thanks.
+English · [简体中文](READMECN.md)
 
-## English | [中文-Simplified Chinese](READMECN.md)
-This article gives beginners a first overview of using large language models (LLMs) for translation.</br>
-The main example is translating visual novels (VN), but the same ideas work for most other translation tasks.
+Learn how to choose, deploy and optimize LLMs for visual novels (VN), games, novels, subtitles and other translation tasks.
 
-Recommended tools and resources:
-- [**【★】LunaTranslator**](https://github.com/HIllya51/LunaTranslator)
-- [**【★】Free LLM API Providers**](https://github.com/CYBIRD-D/FREE-LLM-API-Provider)
-- [**【★】Local LLMs Collection**](https://github.com/CYBIRD-D/Local-LLM-Models-Collection-For-Translation/tree/main)
-- [PDFMathTranslate](https://github.com/PDFMathTranslate-next/PDFMathTranslate-next)
-- [【★】LinguaGacha](https://github.com/neavo/LinguaGacha)
+## Quick start
 
---------
+| I want to… | Start here |
+| --- | --- |
+| Understand the basics and choose a model | [FAQ & quick guide](FAQ_EN.md) |
+| Translate without running a model locally | [Free LLM API providers](https://github.com/CYBIRD-D/FREE-LLM-API-Provider) |
+| Find a local translation model | [Local LLM collection](https://github.com/CYBIRD-D/Local-LLMs-Collection-For-Translation) |
+| Check which model fits my hardware | [VRAM usage & GGUF quantization](OtherModels_gguf.md) · [NVIDIA GPU specifications](Nvidia_GPU_Specification.md) |
+| Run a model locally | [Local deployment](#deploying-local-models) |
+| Improve inference speed | [Performance optimization](Model_Speed_EN.md) |
+| Explore model releases | [AI model timeline](https://cybird-d.github.io/AI-Model-LLM-Timeline/) |
 
-## [FAQ-Frequent Ask Questions](FAQ_EN.md) & Fast guide
+> [!NOTE]
+> Model names, pricing, quotas and performance examples in this guide reflect their original reference dates. Consult the linked collections for newer information, and test models on your own language pair and workload.
 
-These are Questions related to 
-- Basic Concept
-- Models & Performance
-- Local VS Online
-- [**Local LLMs Model Collection**](https://github.com/CYBIRD-D/Local-LLM-Models-Collection-For-Translation/tree/main)
-- **Deployment** & [**GPU Specification**](Nvidia_GPU_Specification.md)
+## Contents
 
-which is a fast **guide** on how to read this article.</br>
-Pls read if you can't find certain chapter you're looking for.
-</br>
-
-------
-## Table of Contents
-- [**【★】FAQ & Fast Guide**](FAQ_EN.md)
 - [What are LLMs good at?](#what-are-llms-good-at)
 - [How to choose an LLM? Online vs Local](#how-to-choose-an-llm-online-vs-local)
-  - [Online models (Closed-source models)](#online-models-closed-source-models)
-  - [Local Models (Open-weight / Open-source)](#local-models-open-weight--open-source)
-    - [**【★】LLM VRAM USAGE LIST**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/OtherModels_gguf.md)
-  - [Optimize local model speed（single page)](Model_Speed_EN.md)
-  - [**【★】Deploying Local Models**](#deploying-local-models)
-- [**【★】Local LLM Models Collection**](https://github.com/CYBIRD-D/Local-LLM-Models-Collection-For-Translation/tree/main)
-- [AI Timeline](#ai-timeline)
+  - [Online models](#online-models-closed-source-models)
+  - [Local models](#local-models-open-weight--open-source)
+- [Optimize local model speed](Model_Speed_EN.md)
+- [Translation tools](#translation-tools)
+- [Deploying local models](#deploying-local-models)
+- [AI timeline](#ai-timeline)
 
-----------
+## Recommended translation tools
+
+[LunaTranslator](https://github.com/HIllya51/LunaTranslator) · [PDFMathTranslate](https://github.com/PDFMathTranslate-next/PDFMathTranslate-next) · [AiNiee](https://github.com/NEKOparapa/AiNiee) · [LinguaGacha](https://github.com/neavo/LinguaGacha)
+
+If this guide helps, consider giving the repository a star.
 
 ## What are LLMs good at?
 Compared with traditional Neural Machine Translation (NMT — classic seq2seq / Transformer models trained only for translation),    
-LLMs are not better at everything. </br>
+LLMs are not better at everything. <br>
 
-But LLMs are clearly stronger in several important areas, especially: </br>
+But LLMs are clearly stronger in several important areas, especially: <br>
 **Context handling**, **Controlling proper nouns / glossary**, and **Cross-lingual ability**:
 
-- **Context Handling**</br>
+- **Context Handling**<br>
  LLMs usually have **long context windows**. With suitable prompts, they can:
     - Keep the story or conversation coherent
     - Resolve pronouns and omitted parts (“he / she / that person / there”)
     - Maintain consistent terminology and style over long texts
 
-- **Controlling proper nouns/glossary/GPT-DICTIONARY** (Proper Noun Translation) </br>
+- **Controlling proper nouns/glossary/GPT-DICTIONARY** (Proper Noun Translation) <br>
  LLMs are good at following user instructions, such as:
 
     - Terminology rules
@@ -73,25 +65,24 @@ But LLMs are clearly stronger in several important areas, especially: </br>
     
     Traditional NMT usually cannot handle pronouns correctly even with a dictionary, because it does not truly “understand” context.
     
-  - LLMs can read explanations like:</br>
+  - LLMs can read explanations like:<br>
     `James: A man's name`
 
   and treat that as context, so later they are more likely to use **“he”** instead of **“she”**.
 
     You can also control style via prompt (formal, casual, cute, etc.), depending on the model’s ability.
 
-- **Cross-lingual ability**</br>
+- **Cross-lingual ability**<br>
   Because modern LLMs are pretrained on large multilingual datasets, newer models usually:
 
   - Support more languages easier
   - Transfer knowledge across languages
   - Work across different domains (everyday language, games, documents, etc.)
 
-
 ## How to choose an LLM? Online vs Local
-What you choose depends on your needs and trade-offs across the following factors. Here’s a quick guide:</br>
+What you choose depends on your needs and trade-offs across the following factors. Here’s a quick guide:<br>
 
-- Only Want to use local models but unsure about the Vram: </br>
+- Only Want to use local models but unsure about the Vram: <br>
 [**LLM VRAM USAGE LISTS**](OtherModels_gguf.md) 
 
 LLMs can be:
@@ -100,11 +91,9 @@ LLMs can be:
   - **Official APIs** (online)
   - **Third-party hosted APIs** (online)
 
----------
+### Speed / Price / Performance
 
-<details>
-  <summary>Speed / Price / Performance  </br>
-  "CUDA out of money, pls charge💸"</summary>   </br>
+"CUDA out of money, pls charge💸"
 
   
 **Local (self-hosted)** means you run the LLM on your **own machine**.  
@@ -151,13 +140,10 @@ Usually:
 - Models smaller than **~4B parameters** struggle with high translation quality.
 - Around **8B** is a good “sweet spot” between quality and resource usage.
 
+ 
 
- </details>
-
-------------
-
- <details>
-  <summary>Privacy / Moderation</summary>  
+ 
+### Privacy / Moderation
 
   - **Local models**  
       - Data stays on your machine (no external upload).  
@@ -167,7 +153,7 @@ Usually:
       -  privacy isn’t a concern because there’s no private at all (lol).
           -  Google states free-tier data may be used for training; there’s no opt-out.
       
-  -  **Paid APIs**: </br>
+  -  **Paid APIs**: <br>
     True end-to-end encryption (E2EE) is not yet standard for LLM inference. TEE/Confidential Computing (CC-ON) depends on the cloud provider.
       -  Most providers offer:
           - Encryption in transit (HTTPS)
@@ -183,13 +169,11 @@ Usually:
       - You can choose fine-tuned variants that reduce or disable moderation.  
       - Platform-level logging and moderation depend on the host.
 
- </details>
+ 
 
-------------
+ 
+### Multilingual / Cross-lingual ability
 
-
- <details>
-  <summary>Multilingual / Cross-lingual ability</summary>  
    
  - Multilingual strength depends on:
     - The base model’s training data (which languages and domains)
@@ -200,14 +184,11 @@ Usually:
     - Example: [SakuraLLM](https://github.com/SakuraLLM/SakuraLLM)
         - Continues pretraining and fine-tuning on general Japanese and light-novel / Galgame bilingual (ZH–JP) data.
         - Performance improves sharply in these domains (e.g. VN translation, EN↔JP).
-            - But performance in other domains/languages is dramatically degraded, loses most of the base model (Qwen2.5) other capabilities.</br>
+            - But performance in other domains/languages is dramatically degraded, loses most of the base model (Qwen2.5) other capabilities.<br>
               Which only can be used for translation tasks in those specific areas.
-</details>
 
------------
+### Thinking models
 
-<details> 
-  <summary>Thinking models</summary>  
   
  - **Thinking** mode aims to strengthen:
     - Contextual understanding
@@ -216,20 +197,15 @@ Usually:
 In theory, this means better whole-document translation when long-range context is important (compared with non-thinking mode).
 > Actual quality still largely depends on data and training.
 
-- However, thinking mode （often **chain-of-thought**) requires extra tokens, </br> 
+- However, thinking mode （often **chain-of-thought**) requires extra tokens, <br> 
   This increases token usage and latency, so it is usually **not** ideal for real-time translation.
 
   
-</details>
-
----------
-</br>
 
 ### Online models (Closed-source models)
 
-<details> 
-  <summary>Price & Free API</br>
-Different models have different prices</summary>  
+<details>
+<summary>Price & Free API — Different models have different prices</summary>
 
 - Cost = input tokens * unit price + output tokens (+thinking tokens) * unit price + (cache*unit price)
     - 100 tokens ≈ 75 English words  
@@ -241,15 +217,13 @@ Different models have different prices</summary>
 > - Requests per day (RPD)  
 > Daily quota resets at midnight Pacific Time.
 
-
 Check the above link for rate limit details.
 
 \* AI Studio vs API: AI Studio usage is “free forever,” but its UI quotas don’t always match the API docs exactly; Google adjusts them periodically.
 </details>
   
-<details> 
-  <summary>Performance</br>  
-New closed-source models outperform open models in many areas</summary> 
+<details>
+<summary>Performance — New closed-source models outperform open models in many areas</summary>
 
 Check [**Timeline**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/TIMELINE%201.jpg) here
   
@@ -257,17 +231,16 @@ Representatives (as of 2026/05):
   - xAI (Grok-4.2/4.3)
   - OpenAI (GPT-5.5 Thinking)
   - Google (Gemini 3/3.1 Pro/3.5 Flash)
-  - Anthropic (Claude 4.6/4.7)</br>
+  - Anthropic (Claude 4.6/4.7)<br>
   Within the same generation of family, larger models are usually stronger (Gemini 3 Pro > Flash > Lite).
 
 See various benchmarks on [Kaggle](https://www.kaggle.com/benchmarks).
 </details>
 
-<details> 
-  <summary>Moderation</br>    
-Closed-source models generally implement stricter safety moderation (which is reasonable)</summary> 
+<details>
+<summary>Moderation — Closed-source models generally implement stricter safety moderation (which is reasonable)</summary>
 
-**Rough moderation strictness (weaker → stronger):**</br>
+**Rough moderation strictness (weaker → stronger):**<br>
 Grok-3/4 (easier to bypass) ≤ Claude 3.7 ≤ Gemini 2.0 series < Gemini 2.5 series < Gemini 3 series <<< OpenAI (newer the model, harder the bypass)
 1. Gemini free tier appears stricter.
 2. Web/client Chat versions are stricter than APIs.
@@ -276,63 +249,64 @@ Grok-3/4 (easier to bypass) ≤ Claude 3.7 ≤ Gemini 2.0 series < Gemini 2.5 se
 </details>
 
 <details>
-  <summary>Multilingual / Cross-lingual ability</br>   
-Leading closed-source models are typically strong across languages</summary> 
+<summary>Multilingual / Cross-lingual ability — Leading closed-source models are typically strong across languages</summary>
 
 | Model | Verifiable count | Basis (scope) | Notes |
 |---|---:|---|---|
-| **xAI Grok-3~4.3** <br> | **27** </br> - | Official language list (model) </br> - | Vendor-listed supported text languages. <br> **Undisclosed**. |
+| **xAI Grok-3~4.3** <br> | **27** <br> - | Official language list (model) <br> - | Vendor-listed supported text languages. <br> **Undisclosed**. |
 | **OpenAI GPT-4** <br> **GPT-4o** | **26** <br> **More than GPT-4**| Evaluation coverage (translated MMLU) <br> **Official statement** | Eval includes 26 languages; eval ≠ upper bound. |
 | **OpenAI GPT-5~5.5** | **60** | *ChatGPT currently supports the following languages: 60 | 59 + English |
-| **Google Gemini 2.5 Pro** </br> **Gemini 3+** | **37** / **40+** <Br> **109** | Dev prompt languages / Web app UI </br> **Offical statement** | Two counts: dev list 37; Web UI “40+”. |
+| **Google Gemini 2.5 Pro** <br> **Gemini 3+** | **37** / **40+** <Br> **109** | Dev prompt languages / Web app UI <br> **Offical statement** | Two counts: dev list 37; Web UI “40+”. |
 | **Anthropic Claude 3.7 / 4 / 4.1** <br> **Claude Sonnet 4.6** | **15** / **11** <br> 42 | Official eval coverage / Product/UI languages <Br> Claude Sonnet 4.6 System Card | Eval: English + 14 non-English (15 total); UI languages: 11 <Br> GMMLU |
 
-<details> 
-  <summary>Grok-3</summary> 
+<details>
+<summary>Grok-3</summary>
+
   
-> English, Spanish, French, Afrikaans, Arabic, Bengali, Welsh, German, Greek, Indonesian, Icelandic, Italian, Japanese, Korean, Latvian, Marathi, Nepali, Punjabi, Polish, Russian, Swahili, Telugu, Thai, Turkish, Ukrainian, Urdu, Chinese </br>
+> English, Spanish, French, Afrikaans, Arabic, Bengali, Welsh, German, Greek, Indonesian, Icelandic, Italian, Japanese, Korean, Latvian, Marathi, Nepali, Punjabi, Polish, Russian, Swahili, Telugu, Thai, Turkish, Ukrainian, Urdu, Chinese <br>
   
 </details>
 
-<details> 
-  <summary>GPT-5~5.5</summary> 
+<details>
+<summary>GPT-5~5.5</summary>
+
   
-> English, Albanian, Amharic, Arabic, Armenian, Bengali, Bosnian, Bulgarian, Burmese, Catalan, Chinese, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Somali, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese </br>
+> English, Albanian, Amharic, Arabic, Armenian, Bengali, Bosnian, Bulgarian, Burmese, Catalan, Chinese, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Somali, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese <br>
 </details>
 
-<details> 
-  <summary>Gemini 3+ </summary>  
+<details>
+<summary>Gemini 3+</summary>
+
   
 > Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Basque, Belarusian, Bengali, Bosnian, Bulgarian, Catalan, Cebuano, Chinese (Simplified and Traditional), Corsican, Croatian, Czech, Danish, Dhivehi, Dutch, English, Esperanto, Estonian, Filipino (Tagalog), Finnish, French, Frisian, Galician, Georgian, German, Greek, Gujarati, Haitian Creole, Hausa, Hawaiian, Hebrew, Hindi, Hmong, Hungarian, Icelandic, Igbo, Indonesian, Irish, Italian, Japanese, Javanese, Kannada, Kazakh, Khmer, Korean, Krio, Kurdish, Kyrgyz, Lao, Latin, Latvian, Lithuanian, Luxembourgish, Macedonian, Malagasy, Malay, Malayalam, Maltese, Maori, Marathi, Meiteilon (Manipuri), Mongolian, Myanmar (Burmese), Nepali, Norwegian, Nyanja (Chichewa), Odia (Oriya), Pashto, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Samoan, Scots Gaelic, Serbian, Sesotho, Shona, Sindhi, Sinhala (Sinhalese), Slovak, Slovenian, Somali, Spanish, Sundanese, Swahili, Swedish, Tajik, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uyghur, Uzbek, Vietnamese, Welsh, Xhosa, Yiddish, Yoruba, Zulu
 </details>
 
+<details>
+<summary>Claude</summary>
 
-<details> 
-  <summary>Claude</summary> 
   
 > English (baseline), Spanish, Portuguese (Brazil), Italian, French, Indonesian, German, Arabic, Chinese (Simplified), Korean, Japanese, Hindi, Bengali, Swahili, Yoruba
 </details>
 
 </details>
 
--------
 ### Local models (Open-weight / Open-source)
 
-<details> 
-  <summary>What open-source & open-weight means</summary> 
+<details>
+<summary>What open-source & open-weight means</summary>
 
-  - Today, “open-source models” usually means **open-weight**.  </br>
-  - **Open-weight**: the model weights are released; anyone can use/modify/fine-tune/commercialize them under a license (e.g., MIT). </br>
+  - Today, “open-source models” usually means **open-weight**.  <br>
+  - **Open-weight**: the model weights are released; anyone can use/modify/fine-tune/commercialize them under a license (e.g., MIT). <br>
   - **Truly open-source**: training/inference code & pipeline, model architecture, weights, and data sources are published, sufficient for full reproduction.
 </details>
 
-- **Where to find models?** </br>
+- **Where to find models?** <br>
 [Hugging Face](https://huggingface.co/)  
   - CN platforms include ModelScope (魔搭社区).
 
-- **How to read model names?** </br>
-Example: **Qwen3-8B-Thinking-2507-abliterated-Q8_0-gguf** </br>
-(This model name is hypothetical for illustration.)</br>
+- **How to read model names?** <br>
+Example: **Qwen3-8B-Thinking-2507-abliterated-Q8_0-gguf** <br>
+(This model name is hypothetical for illustration.)<br>
 
   - **Qwen3**: base model family
     
@@ -352,10 +326,9 @@ Example: **Qwen3-8B-Thinking-2507-abliterated-Q8_0-gguf** </br>
     - [**LLM VRAM USAGE LISTS**](OtherModels_gguf.md) 
       - **GGUF Quantization types & relative quality**
 
---------
+<details>
+<summary>Choosing an appropriate parameter size</summary>
 
-<details> 
-  <summary>Choosing an appropriate parameter size</summary> 
   
   - Typically, **GPU VRAM** > model file size + context memory usage.
       - Context can be stored in ram with slower token speed.
@@ -367,19 +340,20 @@ Example: **Qwen3-8B-Thinking-2507-abliterated-Q8_0-gguf** </br>
     - <4B models often means poor translation quality — you can still test on Hugging Face or LMArena if curious.
  
 
-> Note: A conservative VRAM estimate is “model file size + ~1GB headroom.” Longer context or placing KV cache on-GPU requires more VRAM.</br>
+> Note: A conservative VRAM estimate is “model file size + ~1GB headroom.” Longer context or placing KV cache on-GPU requires more VRAM.<br>
 >
-> If you exceed VRAM (spilling into system RAM), speed drops sharply (except on unified-memory systems).</br>
+> If you exceed VRAM (spilling into system RAM), speed drops sharply (except on unified-memory systems).<br>
 >
 > In theory, larger parameters models translate better; family-to-family comparisons are tricky.
 
 </details>
 
-<details> 
-  <summary>Quantization & VRAM guide (examples)</summary> 
+<details>
+<summary>Quantization & VRAM guide (examples)</summary>
+
   
-Using Qwen3 GGUF sizes with llama.cpp as examples.</br>
-Here we only discuss GGUF models supported by llama.cpp (deployable via Ollama / LM Studio etc.). (MLX is similar.)</br>
+Using Qwen3 GGUF sizes with llama.cpp as examples.<br>
+Here we only discuss GGUF models supported by llama.cpp (deployable via Ollama / LM Studio etc.). (MLX is similar.)<br>
 
 #### Qwen3-8B (GGUF)
 
@@ -402,20 +376,17 @@ Here we only discuss GGUF models supported by llama.cpp (deployable via Ollama /
 | Q8_0 | 15.7 GB | ≥ 18/20 GB |
 
 See more examples for different sizes here | [**LLM VRAM USAGE LISTS**](OtherModels_gguf.md)    
-\* *On Apple Mac (M1+), unified memory = RAM + VRAM. After subtracting 6–8GB for system/apps, the remainder approximates usable VRAM (many optimizations may need more memory).*</br>
+\* *On Apple Mac (M1+), unified memory = RAM + VRAM. After subtracting 6–8GB for system/apps, the remainder approximates usable VRAM (many optimizations may need more memory).*<br>
 > For Apple (M series) by default you can only use 75% of total unified memory as vram.
 
-\* *For MoE (e.g., Qwen3-30B-A3B): total params = 30B, all must load; A3B are just the active params.*</br>
-
+\* *For MoE (e.g., Qwen3-30B-A3B): total params = 30B, all must load; A3B are just the active params.*<br>
 
 </details>
 
-<details> 
-  <summary> GGUF quantization types & relative quality
-    
-[**Link**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/OtherModels_gguf.md#gguf-quantization-types--relative-quality)   
-  
-  </summary> 
+<details>
+<summary>GGUF quantization types & relative quality</summary>
+
+[**Link**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/OtherModels_gguf.md#gguf-quantization-types--relative-quality)
 
 > Note: “Quality” here is an **experience-based** tiering of overall closeness to FP16 + common community metrics (e.g., perplexity/objective evals). The same quant level can vary by model/task. `_K` denotes newer K-quant; `_S/_M` are mixed strategies—`_M` is usually higher quality than `_S`.
 
@@ -434,25 +405,23 @@ Further reading:
 > [GGUF Test](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [Unsloth Dynamic 2.0 GGUFs](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*</br>
-\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*</br> 
+\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*<br>
+\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*<br> 
 </details>
 
-</details>
+<details>
+<summary>Which models are better to use?</summary>
 
-<details> 
-  <summary>Which models are better to use?</summary> 
-
-  - **In most cases, newer is better**: newer training techniques/more data → generally stronger multilingual ability.</br>
+  - **In most cases, newer is better**: newer training techniques/more data → generally stronger multilingual ability.<br>
   - **Bigger is better (within your VRAM)**:
     - Different ***parameters*** at different ***quant*** levels?  
-      For translation, **Q5_K_M** and above show little loss.</br>
+      For translation, **Q5_K_M** and above show little loss.<br>
       So, Qwen3-8B-Q8_0/FP16 < Qwen3-14B-Q5_K_M (for translation quality).
       - QAT (Quantization-Aware Training), e.g., Gemma 3 12B Instruct QAT q4, can outperform traditional q4 on both quality and speed.
 
     - For translation & instruction following you usually **don’t need Q8**; **Q6_K** and above are typically good enough in quality.
   
-  - **Language fine-tunes**: English is usually best supported (most data). Other languages depend on data quantity/quality and training methods.</br>
+  - **Language fine-tunes**: English is usually best supported (most data). Other languages depend on data quantity/quality and training methods.<br>
     Community fine-tunes (suffix like -JP) use Japanese data to significantly strengthen EN↔JP, but targeted fine-tunes often weaken other languages.
     > Due to uneven multilingual corpora, tokenizer effects, and limited capacity, the fewer the multilingual data and the smaller the model, the more pronounced this trade-off.
     
@@ -461,8 +430,8 @@ Further reading:
     - gemma-3-27b-it-abliterated
     - Llama-3-70b-Uncensored
     - Dhanishtha-nsfw
-    - amoral-gemma3-12B </br>
-  *Just for example, not really recommendation</br>
+    - amoral-gemma3-12B <br>
+  *Just for example, not really recommendation<br>
   
           Suffixes such as uncensored/abliterated/NSFW/amoral/evil/heretic(heresy)/derestricted, etc. 
          
@@ -470,58 +439,53 @@ Further reading:
 
 </details>
 
------------
-</br>
     
-### [Optimize local model speed](Model_Speed.md) </br>
-<details> 
-  <summary>Quick notes here—see the link above for details</summary>   </br>
+### [Optimize local model speed](Model_Speed_EN.md)
+<details>
+<summary>Quick notes here—see the link above for details</summary>
+
     
 Using LM STUDIO as an example:
 <p align="center">
   <img src="./LM%20STUDIO.png" width="800" alt="LM Studio screenshot">
 </p>
 
-1. **Context Length** </br>
+1. **Context Length** <br>
 Max tokens the model can “remember/process” per run (prompt + generated output). Larger windows handle longer texts but require much more RAM/VRAM and compute; exceeding the true max can cause odd outputs.
-2. **GPU Offload** </br>
+2. **GPU Offload** <br>
 How many layers run on GPU (llama.cpp `n_gpu_layers` / `-ngl`; `-1` or >#layers ≈ full offload). More GPU layers boost throughput but are VRAM-limited; the rest runs on CPU.
-3. **CPU Thread Pool Size** </br>
+3. **CPU Thread Pool Size** <br>
 Number of CPU threads during inference (`n_threads`). More threads ≠ linear gains; near physical cores/system default is typical.
-4. **Evaluation Batch Size (n_batch)** </br>
+4. **Evaluation Batch Size (n_batch)** <br>
 How many tokens are fed in parallel during prefill. Larger batch → higher throughput but more RAM/VRAM; semantics unaffected.
-5. **RoPE Frequency Base** </br>
+5. **RoPE Frequency Base** <br>
 Controls rotary position encoding base frequency; sometimes increased for longer-context stability (model/impl dependent).
-6. **RoPE Frequency Scale** </br>
+6. **RoPE Frequency Scale** <br>
 Scaling factor for RoPE; used with the above for extending effective context.
-7. **Offload KV Cache to GPU Memory** </br>
+7. **Offload KV Cache to GPU Memory** <br>
 Put K/V cache and KQV ops on GPU to ease CPU/RAM pressure and speed up long contexts; availability varies.
-8. **Keep Model in Memory** </br>
+8. **Keep Model in Memory** <br>
 Avoid unloading weights between calls for snappier reuse; costs RAM.
-9. **Try mmap()** </br>
+9. **Try mmap()** <br>
 Map weights from disk on demand; speeds loading and reduces resident memory. (llama.cpp uses mmap by default; can disable if needed.)
-10. **Seed** </br>
+10. **Seed** <br>
 Fix randomness for reproducibility.
-11. **Flash Attention (experimental/optional)** </br>
+11. **Flash Attention (experimental/optional)** <br>
 A more efficient attention implementation that reduces memory traffic and speeds long-sequence inference; availability varies.
-12. **K Cache Quantization Type (experimental)** </br>
+12. **K Cache Quantization Type (experimental)** <br>
 Quantize the K cache to cut memory/VRAM with minimal loss; stability varies by backend/hardware.
-13. **V Cache Quantization Type (experimental)** </br>
+13. **V Cache Quantization Type (experimental)** <br>
 Same idea for the V cache; often paired with K quantization for long contexts on small GPUs.
-14. **Speculative Decoding** | [**LM STUDIO intro**](https://lmstudio.ai/blog/lmstudio-v0.3.10) </br>
+14. **Speculative Decoding** | [**LM STUDIO intro**](https://lmstudio.ai/blog/lmstudio-v0.3.10) <br>
 Use a small, fast “draft” model to propose tokens that the large “main” model quickly verifies; improves speed without changing the final distribution.
 > In most cases, keeping RoPE/KV defaults is fine; some models are sensitive.
 
 </details>   
 
----------
+### Translation tools
 
-<details> 
-  <summary>
-   
-   ### Translation tools?</br>
-  
-Make fan-patches or translation files</summary> 
+<details>
+<summary>Make fan-patches or translation files</summary>
 
   - [**LunaTranslator**](https://github.com/HIllya51/LunaTranslator) — an all-in-one translator for visual novels/galgames. Supports text hooking (HOOK/OCR/clipboard/ASR/file translation), multiple online/local engines, pre-translation & caching, Python extensions; plus TTS, Japanese tokenization & furigana, dictionaries (MDICT/online), Anki flashcards, Yomitan plugins, etc.
 
@@ -533,41 +497,40 @@ Make fan-patches or translation files</summary>
 
 </details>    
 
------------
 ### Deploying Local Models
-Quantized-model deployment example (llama.cpp). </br>
+Quantized-model deployment example (llama.cpp). <br>
 Below are common, practical platforms:
 
 **Possible platforms** 
-- [**LM Studio**](https://lmstudio.ai/)  </br>
+- [**LM Studio**](https://lmstudio.ai/)  <br>
   - [**Official Guide**](https://lmstudio.ai/docs/app/basics)
-  - **All-in-one**: local desktop app + OpenAI-compatible local server; **easy setup (“install and go”)**. </br>
-  - Built-in model discovery/download (Hugging Face); LAN sharing.</br>
-  - Includes RAG, MCP integrations, and multiple GPU runtimes (CUDA/Metal/Vulkan/ROCm). </br>
+  - **All-in-one**: local desktop app + OpenAI-compatible local server; **easy setup (“install and go”)**. <br>
+  - Built-in model discovery/download (Hugging Face); LAN sharing.<br>
+  - Includes RAG, MCP integrations, and multiple GPU runtimes (CUDA/Metal/Vulkan/ROCm). <br>
 
-- [**Ollama**](https://ollama.com/) </br>
+- [**Ollama**](https://ollama.com/) <br>
   - [**Official Guide**](https://docs.ollama.com/quickstart)
   - [**Ollama Github**](https://github.com/ollama/ollama?tab=readme-ov-file)
     - [**API Reference**](https://docs.ollama.com/api/introduction)
-  - “Docker-for-models” **local/LAN runtime and CLI/REST API**. Supports Modelfile customization and model management.</br>
+  - “Docker-for-models” **local/LAN runtime and CLI/REST API**. Supports Modelfile customization and model management.<br>
   - In 2025, official **GUI** (Win/mac) released; offers unified cloud + local options.
     - [**Ollama cloud models**](https://github.com/CYBIRD-D/FREE-LLM-API-Provider?tab=readme-ov-file#ollama-)
 
-
-- [**koboldcpp**](https://github.com/LostRuins/koboldcpp)  </br>
-  - Focused on writing/RP/fan-fic workflows; ships KoboldAI Lite UI (memory, world facts, character cards, scenes, etc.), multiple modes (chat/adventure/instruct/storywriter).</br>
-  - Beyond text, includes TTS/ASR and Stable Diffusion image generation; multiple compatible APIs (OpenAI/Ollama compatible).</br>
-  - Provides OpenAI/Ollama/Kobold compatible endpoints.</br>
+- [**koboldcpp**](https://github.com/LostRuins/koboldcpp)  <br>
+  - Focused on writing/RP/fan-fic workflows; ships KoboldAI Lite UI (memory, world facts, character cards, scenes, etc.), multiple modes (chat/adventure/instruct/storywriter).<br>
+  - Beyond text, includes TTS/ASR and Stable Diffusion image generation; multiple compatible APIs (OpenAI/Ollama compatible).<br>
+  - Provides OpenAI/Ollama/Kobold compatible endpoints.<br>
 
 [**Other Platform**](https://github.com/ggml-org#use-cases)
 
-**Model size / quantization spec choices**  </br>
+**Model size / quantization spec choices**  <br>
 See [**LLM VRAM USAGE LISTS**](OtherModels_gguf.md) 
 
-**Which model should I pick?** </br>
+**Which model should I pick?** <br>
 See above: 
  - **“How to choose an LLM?”**
- - **“Open-weight/Open-source local models——Which models are better to use?”** </br>
+ - **“Open-weight/Open-source local models——Which models are better to use?”** <br>
 
---------
-## [AI Timeline](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/TIMELINE%201.jpg)
+## AI Timeline
+
+[Interactive model release timeline](https://cybird-d.github.io/AI-Model-LLM-Timeline/) · [Original static timeline](TIMELINE%201.jpg)

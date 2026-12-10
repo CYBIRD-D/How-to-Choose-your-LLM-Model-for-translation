@@ -1,16 +1,18 @@
-## Nvidia GPU Specification
-- Time Spy performance (only laptop/mobile version): </br>
+# Nvidia GPU Specification
+
+[English guide](README.md) · [中文指南](READMECN.md) · [VRAM reference](OtherModels_gguf.md)
+
+**GPU series:** [RTX 30 desktop](#desktop-geforce-rtx-30-series-pc) · [RTX 30 laptop](#laptop-geforce-rtx-30-series-mobile) · [RTX 40 desktop](#desktop-rtx-40-series-pc) · [RTX 40 laptop](#laptop-rtx-40-series-mobile) · [RTX 50 desktop](#desktop-rtx-50-series-pc) · [RTX 50 laptop](#laptop-rtx-50-series-mobile)
+
+- Time Spy performance (only laptop/mobile version): <br>
 [SOCPK-Laptopgpucurve](https://socpk.com/laptopgpucurve/)
 - [**LLM VRAM Usage Table**](OtherModels_gguf.md)
 - [**【★】Local LLMs Collection For Translation**](https://github.com/CYBIRD-D/Local-LLMs-Collection-For-Translation)
 - [**Deploy Local Models**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation?tab=readme-ov-file#deploying-local-models)
 
-
-
 > **LLM benchmark column:** Mistral-7B-Instruct-v0.3-Q8_0 <br>
 > **OpenBenchmarking** / Llama.cpp; Text Generation 128 tokens/s <br>
 > Backend is shown in parentheses, e.g. `80.38 (CUDA)`
-
 
 ### Desktop GeForce RTX 30 Series (PC)
 

@@ -1,13 +1,14 @@
-**Content**
+[English guide](README.md) · [中文指南](READMECN.md) · [GPU specifications / 显卡规格](Nvidia_GPU_Specification.md)
+
+**Contents / 目录**
 1. **LLM VRAM USAGE LISTS**/**LLM 显存使用表**
 2. **[GGUF Quantization Types & Relative Quality/GGUF 量化类型与相对质量](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/OtherModels_gguf.md#gguf-quantization-types--relative-quality-eng-down-below--gguf-%E9%87%8F%E5%8C%96%E7%B1%BB%E5%9E%8B%E4%B8%8E%E7%9B%B8%E5%AF%B9%E8%B4%A8%E9%87%8F)**
 - [**Nvidia GPU Specification**](Nvidia_GPU_Specification.md)
 3. [**Local LLMS Collection For Translate**](https://github.com/CYBIRD-D/Local-LLMs-Collection-For-Translation)
 
-> Note: Some finetune models may have different size compared to their base models. </br>
-> For translation task, quantizations above `Q5` usually no noticing quality loss. </br>
+> Note: Some finetune models may have different size compared to their base models. <br>
+> For translation task, quantizations above `Q5` usually no noticing quality loss. <br>
 > For llama.cpp, some visual models are seperated as **two gguf file**, you may block the visual one to save vram.
-
 
 ```mermaid
 flowchart TD
@@ -30,9 +31,8 @@ flowchart TD
     E2 --> E3["Backend Optimisation"]
 ```
 
-
 # LLM VRAM USAGE LISTS <br> LLM 显存使用表 
-> 小模型一般对于**CPU有优化**，可以查看具体模型卡页面是否有优化/纯用CPU跑试试 </br>
+> 小模型一般对于**CPU有优化**，可以查看具体模型卡页面是否有优化/纯用CPU跑试试 <br>
  Small models are generally **optimized for the CPU**, check official model card/try offload to cpu to test speed.
 
 ## CPU Only or less than 2/3G VRAM
@@ -63,8 +63,6 @@ flowchart TD
 | Q8 | 1.25 GB | ≥ 2 GB |
 | F16 | 2.34 GB | ≥ 3 GB |
 
------------
-
 ## 4G~8G VRAM
 
 ### Qwen3-4B（GGUF）
@@ -75,7 +73,6 @@ flowchart TD
 | Q5_K_M | 2.89 GB | ≥ 4 GB |
 | Q6_K | 3.31 GB | ≥ 4~6 GB |
 | Q8_0 | 4.28 GB | ≥ 6 GB |
-
 
 ### Gemma-3n-E4B-it (7B±）*（GGUF）
 
@@ -88,7 +85,6 @@ flowchart TD
 
 \* Good for CPU
 
-
 ### Qwen3-8B（GGUF）
 
 | 量化<br>Quantization | 模型文件大小<br>Model file size | 推荐显存（仅权重+余量）<br>Recommended VRAM (weights + headroom) |
@@ -98,8 +94,6 @@ flowchart TD
 | Q5_K_M | 5.85 GB | ≥ 7~8 GB |
 | Q6_K | 6.73 GB | ≥ 8 GB |
 | Q8_0 | 8.71 GB | ≥ 10~12 GB |
-
-----------
 
 ## 12~16G VRAM
 
@@ -112,7 +106,6 @@ flowchart TD
 | Q6_K | 9.66 GB | ≥ 12~16 GB |
 | Q8_0 | 12.5 GB | ≥ 16 GB |
 
-
 ### Qwen3-14B（GGUF）
 | 量化<br>Quantization | 模型文件大小<br>Model file size | 推荐显存（仅权重+余量）<br>Recommended VRAM (weights + headroom) |
 |---|---:|---:|
@@ -122,7 +115,6 @@ flowchart TD
 | Q6_K | 12.1 GB | ≥ 14~16 GB |
 | Q8_0 | 15.7 GB | ≥ 18~20 GB |
 
---------
 ## 20G VRAM and Above
 
 ### Gemma3-27B-it（GGUF）
@@ -146,7 +138,6 @@ flowchart TD
 
 \* NO single card GPU Between 24-32GB (Till August 2025); only 5090 (32GB)* (**NOT INCLUDED DIY VERSION**)
 
-----------
 ## For Mac (M series Pro/Max/Ultra) <br> NVIDIA WORKSTATION <br> GPU Server
 
 ### Hemers-4-70B (Llama 3.1 70B) (GGUF)
@@ -187,7 +178,6 @@ flowchart TD
 | Q6_K | 293 GB |
 | Q8_0 | 379 GB |
 
----------
 ## GGUF quantization types & relative quality ([ENG](#gguf-quantization-types--relative-quality) down below) <br> GGUF 量化类型与相对质量 
 
 <details>
@@ -212,12 +202,10 @@ flowchart TD
 > [**GGUF 测试**](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [**Unsloth Dynamic 2.0 GGUFs**](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw（bits per weight）为官方/文档给出的近似或精确数值；部分旧法（如 Q4_0/Q5_0）不明确给出额外开销，表中以“≈”表示。*</br>
-\* *特殊情况：Gemma 3 12B Instruct QAT 虽为q4_0量化，但量化感知训练（Quantization-Aware Training, QAT）使其质量和速度远超q4档位</br> 
+\* *bpw（bits per weight）为官方/文档给出的近似或精确数值；部分旧法（如 Q4_0/Q5_0）不明确给出额外开销，表中以“≈”表示。*<br>
+\* *特殊情况：Gemma 3 12B Instruct QAT 虽为q4_0量化，但量化感知训练（Quantization-Aware Training, QAT）使其质量和速度远超q4档位<br> 
 
 </details>
-
--------
 
 ### GGUF quantization types & relative quality
 > Note: “Quality” here is an **experience-based** tiering of overall closeness to FP16 + common community metrics (e.g., perplexity/objective evals).
@@ -235,10 +223,9 @@ flowchart TD
 | **Q4_0** | ≈ 4.0 | Medium–Low | Compatibility/contrast only | Legacy; generally not recommended* |
 | **Q3_K_M** | 3.4375 | Low | Low memory/edge devices | Noticeable degradation; not recommended |
 
-
 Further reading: 
 > [**GGUF Test**](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [**Unsloth Dynamic 2.0 GGUFs**](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*</br>
-\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*</br> 
+\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*<br>
+\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*<br>
