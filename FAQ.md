@@ -60,13 +60,13 @@
 本质仍是本地模型在GPU服务器上运行,只是需要通过网络为用户提供服务
 
 ### 2. 本地vs在线
-[如何选择LLM？在线 VS 本地](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README.md#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9llm%E5%9C%A8%E7%BA%BF-vs-%E6%9C%AC%E5%9C%B0)
+[如何选择LLM？在线 VS 本地](READMECN.md#如何选择llm在线-vs-本地)
 
 ## 部署
 
 如何部署本地模型模型；常见部署平台
 
-1. 常见[**本地部署平台**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/tree/main#%E9%83%A8%E7%BD%B2%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B)有：
+1. 常见[**本地部署平台**](READMECN.md#部署本地模型)有：
 - [**LM Studio**](https://lmstudio.ai/docs/app/basics)
   - 可以直接在[huggingface](https://huggingface.co/models)搜索模型，复制模型名字再在LM studio下载
 

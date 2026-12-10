@@ -62,7 +62,7 @@ But LLMs are clearly stronger in several important areas, especially: <br>
  For VN translation (or any task where context matters), LLMs often **feel better overall** than traditional NMT.
 
  `They can understand your prompts/instructions (depending on the model) and adjust translation accordingly.` <Br>
- `Traditional NMT usually cannot handle pronouns correctly even with a dictionary, because it does not truly “understand” context.`
+ Traditional sentence-level NMT often struggles with pronouns when context is missing, even with a dictionary; [context-aware NMT](https://aclanthology.org/P18-1117/) can also address this problem.
     
   - LLMs can read explanations like:<br>
     `James: A man's name`
@@ -150,7 +150,7 @@ Usually:
   
   -  **Google AI Studio / free-tier [API](https://github.com/CYBIRD-D/FREE-LLM-API-Provider)**:
       -  privacy isn’t a concern because there’s no private at all (lol).
-          -  Google states free-tier data may be used for training; there’s no opt-out.
+          -  Under Google's [terms](https://ai.google.dev/gemini-api/terms) effective March 23, 2026, unpaid-service inputs and outputs may be used to improve products and machine learning technologies, and may be reviewed by humans. Paid-service data terms apply in the EEA, Switzerland and the UK, and to qualifying AI Studio accounts with active Cloud Billing access or Workspace enterprise accounts.
       
   -  **Paid APIs**: <br>
     True end-to-end encryption (E2EE) is not yet standard for LLM inference. TEE/Confidential Computing (CC-ON) depends on the cloud provider.
@@ -206,7 +206,7 @@ In theory, this means better whole-document translation when long-range context 
 <details>
 <summary>Price & Free API — Different models have different prices</summary>
 
-- Cost = input tokens * unit price + output tokens (+thinking tokens) * unit price + (cache*unit price)
+- Cost = uncached input tokens × input price + cached input tokens × cache price + billed output tokens × output price + any additional fees. Thinking tokens may be included in billed output or billed separately; do not count them twice. Use matching price units (e.g. USD per million tokens). See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
     - 100 tokens ≈ 75 English words  
 
 > Google provides a [**free-tier API**](https://github.com/CYBIRD-D/FREE-LLM-API-Provider) (check details in the link).  
@@ -218,7 +218,7 @@ In theory, this means better whole-document translation when long-range context 
 
 Check the above link for rate limit details.
 
-\* AI Studio vs API: AI Studio usage is “free forever,” but its UI quotas don’t always match the API docs exactly; Google adjusts them periodically.
+\* AI Studio vs API: AI Studio offers free usage, but its UI quotas don’t always match the API docs exactly; Google adjusts them periodically.
 </details>
   
 <details>
@@ -250,12 +250,14 @@ Grok-3/4 (easier to bypass) ≤ Claude 3.7 ≤ Gemini 2.0 series < Gemini 2.5 se
 <details>
 <summary>Multilingual / Cross-lingual ability — Leading closed-source models are typically strong across languages</summary>
 
-| Model | Verifiable count | Basis (scope) | Notes |
+> The counts below use different scopes (model evaluations, developer language lists and product/UI languages). They are not directly comparable translation-language counts.
+
+| Model or product | Reported count | Basis (scope) | Notes |
 |---|---:|---|---|
 | **xAI Grok-3~4.3** <br> | **27** <br> - | Official language list (model) <br> - | Vendor-listed supported text languages. <br> **Undisclosed**. |
 | **OpenAI GPT-4** <br> **GPT-4o** | **26** <br> **More than GPT-4**| Evaluation coverage (translated MMLU) <br> **Official statement** | Eval includes 26 languages; eval ≠ upper bound. |
-| **OpenAI GPT-5~5.5** | **60** | *ChatGPT currently supports the following languages: 60 | 59 + English |
-| **Google Gemini 2.5 Pro** <br> **Gemini 3+** | **37** / **40+** <Br> **109** | Dev prompt languages / Web app UI <br> **Offical statement** | Two counts: dev list 37; Web UI “40+”. |
+| **ChatGPT (product)** | **60** | Product language list | 59 + English; not a GPT-5 model translation evaluation |
+| **Google Gemini 2.5 Pro** <br> **Gemini 3+** | **37** / **40+** <Br> **109** | Dev prompt languages / Web app UI <br> **Official statement** | Two counts: dev list 37; Web UI “40+”. |
 | **Anthropic Claude 3.7 / 4 / 4.1** <br> **Claude Sonnet 4.6** | **15** / **11** <br> 42 | Official eval coverage / Product/UI languages <Br> Claude Sonnet 4.6 System Card | Eval: English + 14 non-English (15 total); UI languages: 11 <Br> GMMLU |
 
 <details>
@@ -295,8 +297,8 @@ Grok-3/4 (easier to bypass) ≤ Claude 3.7 ≤ Gemini 2.0 series < Gemini 2.5 se
 <summary>What open-source & open-weight means</summary>
 
   - Today, “open-source models” usually means **open-weight**.  <br>
-  - **Open-weight**: the model weights are released; anyone can use/modify/fine-tune/commercialize them under a license (e.g., MIT). <br>
-  - **Truly open-source**: training/inference code & pipeline, model architecture, weights, and data sources are published, sufficient for full reproduction.
+  - **Open-weight**: the model weights are released; permissions to use, modify, fine-tune, redistribute or commercialize depend on the license (e.g., MIT). <br>
+  - **Truly open-source**: under the [OSI Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition), users have the freedoms to use, study, modify and share; sufficient data information, code and model parameters must be available under appropriate terms. Identical reproduction and publication of every raw training sample are not mandatory.
 </details>
 
 - **Where to find models?** <br>
@@ -376,9 +378,9 @@ Here we only discuss GGUF models supported by llama.cpp (deployable via Ollama /
 
 See more examples for different sizes here | [**LLM VRAM USAGE LISTS**](OtherModels_gguf.md)    
 \* *On Apple Mac (M1+), unified memory = RAM + VRAM. After subtracting 6–8GB for system/apps, the remainder approximates usable VRAM (many optimizations may need more memory).*<br>
-> For Apple (M series) by default you can only use 75% of total unified memory as vram.
+> For Apple (M series), the recommended GPU working-set limit depends on the device and OS; it is not a fixed 75% of unified memory.
 
-\* *For MoE (e.g., Qwen3-30B-A3B): total params = 30B, all must load; A3B are just the active params.*<br>
+\* *For MoE (e.g., Qwen3-30B-A3B): total params = 30B; A3B are the approximate parameters activated per token. Total weights determine storage requirements, but not all weights need to reside in VRAM with CPU/GPU hybrid inference or [MoE expert offload/cache](https://github.com/lmstudio-ai/lmstudio-js/blob/main/packages/lms-shared-types/src/llm/LLMLoadModelConfig.ts).*<br>
 
 </details>
 
@@ -389,23 +391,23 @@ See more examples for different sizes here | [**LLM VRAM USAGE LISTS**](OtherMod
 
 > Note: “Quality” here is an **experience-based** tiering of overall closeness to FP16 + common community metrics (e.g., perplexity/objective evals). The same quant level can vary by model/task. `_K` denotes newer K-quant; `_S/_M` are mixed strategies—`_M` is usually higher quality than `_S`.
 
-| Quantization | Theoretical bpw* | Relative quality (vs FP16) | Typical use / advice | Notes |
+| Quantization | Tensor bpw* | Relative quality (vs FP16) | Typical use / advice | Notes |
 |---|---:|---|---|---|
-| **Q8_0** | ≈ 8.0 | Highest (near FP16) | When VRAM is plenty and you want FP16-like fidelity or rigorous evals | “Legacy” method but the highest-quality quant; negligible drop vs FP16 |
+| **Q8_0** | 8.5 | Highest (near FP16) | When VRAM is plenty and you want FP16-like fidelity or rigorous evals | “Legacy” method but the highest-quality quant; negligible drop vs FP16 |
 | **Q6_K** | 6.5625 | Very high (near Q8_0) | Aim for high quality while saving VRAM | K-Quant; better quality/size than same-bit legacy |
-| **Q5_K_M** | 5.5 | High | A great 5-bit default; deployment “sweet spot” | `_M` prioritizes quality over `_S` |
-| **Q5_0** | ≈ 5.0 | Medium–High | Consider only for old workflows | Legacy; usually worse than Q5_K_* |
-| **Q4_K_M** | 4.5 | Medium (best among many 4-bit options) | Tight VRAM yet usable quality; common balance | Often the 4-bit go-to |
-| **Q4_K_S** | ≈ 4.5 | Medium–Low (lower than `_M`) | When you need speed/smaller size in 4-bit | More aggressive mix, slight quality drop |
-| **Q4_0** | ≈ 4.0 | Medium–Low | Compatibility/contrast only | Legacy; generally not recommended* |
-| **Q3_K_M** | 3.4375 | Low | Extreme memory/edge devices | Noticeable degradation; not recommended |
+| **Q5_K_M** | 5.5 (base)* | High | A great 5-bit default; deployment “sweet spot” | `_M` prioritizes quality over `_S` |
+| **Q5_0** | 5.5 | Medium–High | Consider only for old workflows | Legacy; usually worse than Q5_K_* |
+| **Q4_K_M** | 4.5 (base)* | Medium (best among many 4-bit options) | Tight VRAM yet usable quality; common balance | Often the 4-bit go-to |
+| **Q4_K_S** | 4.5 (base)* | Medium–Low (lower than `_M`) | When you need speed/smaller size in 4-bit | More aggressive mix, slight quality drop |
+| **Q4_0** | 4.5 | Medium–Low | Compatibility/contrast only | Legacy; generally not recommended* |
+| **Q3_K_M** | 3.4375 (base)* | Low | Extreme memory/edge devices | Noticeable degradation; not recommended |
 
 Further reading: 
 > [GGUF Test](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [Unsloth Dynamic 2.0 GGUFs](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*<br>
-\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*<br> 
+\* *bpw (bits per weight) includes block metadata. For mixed _K_S/_K_M recipes, the listed value is the underlying Q3_K/Q4_K/Q5_K tensor type, not a fixed whole-model average. Other tensor types and GGUF metadata affect file size. See [GGML block definitions](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h) and [quantization recipes](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/quantize.cpp).*<br>
+\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) can improve quality relative to conventional post-training Q4 quantization; speed depends on the inference format and backend.*<br> 
 </details>
 
 <details>
@@ -416,7 +418,7 @@ Further reading:
     - Different ***parameters*** at different ***quant*** levels?  
       For translation, **Q5_K_M** and above show little loss.<br>
       So, Qwen3-8B-Q8_0/FP16 < Qwen3-14B-Q5_K_M (for translation quality).
-      - QAT (Quantization-Aware Training), e.g., Gemma 3 12B Instruct QAT q4, can outperform traditional q4 on both quality and speed.
+      - QAT (Quantization-Aware Training), e.g., Gemma 3 12B Instruct QAT q4, can outperform traditional q4 in quality; inference speed depends on the format and backend.
 
     - For translation & instruction following you usually **don’t need Q8**; **Q6_K** and above are typically good enough in quality.
   
@@ -456,7 +458,7 @@ How many layers run on GPU (llama.cpp `n_gpu_layers` / `-ngl`; `-1` or >#layers 
 3. **CPU Thread Pool Size** <br>
 Number of CPU threads during inference (`n_threads`). More threads ≠ linear gains; near physical cores/system default is typical.
 4. **Evaluation Batch Size (n_batch)** <br>
-How many tokens are fed in parallel during prefill. Larger batch → higher throughput but more RAM/VRAM; semantics unaffected.
+How many tokens are fed in parallel during prefill. Larger batch → higher throughput but more RAM/VRAM; numerical differences may affect exact outputs.
 5. **RoPE Frequency Base** <br>
 Controls rotary position encoding base frequency; sometimes increased for longer-context stability (model/impl dependent).
 6. **RoPE Frequency Scale** <br>
@@ -469,7 +471,7 @@ Avoid unloading weights between calls for snappier reuse; costs RAM.
 Map weights from disk on demand; speeds loading and reduces resident memory. (llama.cpp uses mmap by default; can disable if needed.)
 10. **Seed** <br>
 Fix randomness for reproducibility.
-11. **Flash Attention (experimental/optional)** <br>
+11. **Flash Attention (optional)** <br>
 A more efficient attention implementation that reduces memory traffic and speeds long-sequence inference; availability varies.
 12. **K Cache Quantization Type (experimental)** <br>
 Quantize the K cache to cut memory/VRAM with minimal loss; stability varies by backend/hardware.

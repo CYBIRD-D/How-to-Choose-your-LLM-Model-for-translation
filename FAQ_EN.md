@@ -19,7 +19,7 @@ Basic concept of Proper Noun。
   -  A connection between computers or between computer programs. It is a type of software interface, offering a service to other pieces of software.
   -  For llms, it is a port provide service through a server which runs the model (could be your server and hardware if it is local llms) and send results to your interface
 
-- [**What are LLMs good at?**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README_en.md#what-are-llms-good-at)
+- [**What are LLMs good at?**](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README.md#what-are-llms-good-at)
 
 ## Models & Performance
 
@@ -35,7 +35,7 @@ There is **no single “best”** translation model—only the one that’s most
     Most models support **English** best (because there’s the most English data). Quality for other languages depends on the amount and quality of training data / training methods and techniques.
 
 - What **model** should I Choose? <br>
-  Read the section [**Local models (Open-weight / Open-source**)](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README_en.md#local-models-open-weight--open-source)
+  Read the section [**Local models (Open-weight / Open-source**)](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README.md#local-models-open-weight--open-source)
 
 ### 2. Has the model used **high-quality corpora(training data)** / **domain-specific corpora**?
 - **Domain-specific corpora** are typically present in fine-tuned models—for example, fine-tuned on visual novels (VN); news; web articles; academic literature; code, etc.<br>
@@ -86,7 +86,7 @@ Essentially, an online API means a service provider runs the model on their serv
 It’s still a locally running model—just running on a cloud server and sent results to users over the network.
 
 ### 2. Local vs. Online
-[How to choose an LLM? Online VS Local](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README_en.md#how-to-choose-an-llm-online-vs-local)
+[How to choose an LLM? Online VS Local](https://github.com/CYBIRD-D/How-to-Choose-your-LLM-Model-for-translation/blob/main/README.md#how-to-choose-an-llm-online-vs-local)
 
 ## [**Local LLMs Model Collection**](https://github.com/CYBIRD-D/Local-LLMs-Collection-For-Translation)
 

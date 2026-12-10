@@ -74,7 +74,7 @@ flowchart TD
 | Q6_K | 3.31 GB | ≥ 4~6 GB |
 | Q8_0 | 4.28 GB | ≥ 6 GB |
 
-### Gemma-3n-E4B-it (7B±）*（GGUF）
+### Gemma-3n-E4B-it (8B total / 4B effective)*（GGUF）
 
 | 量化<br>Quantization | 模型文件大小<br>Model file size | 推荐显存（仅权重+余量）<br>Recommended VRAM (weights + headroom) |
 |---|---:|---:|
@@ -83,7 +83,7 @@ flowchart TD
 | Q6_K | 5.7 GB | ≥ 6~8 GB |
 | Q8_0 | 7.35 GB | ≥ 8 GB |
 
-\* Good for CPU
+\* Good for CPU. [Gemma 3n parameter counts](https://huggingface.co/blog/gemma3n).
 
 ### Qwen3-8B（GGUF）
 
@@ -136,11 +136,11 @@ flowchart TD
 | Q6_K | 26.9 GB | ≥ 32 GB |
 | Q8_0 | 34.8 GB | ≥ Work Station(工作站)/Mac/AMD AI MAX |
 
-\* NO single card GPU Between 24-32GB (Till August 2025); only 5090 (32GB)* (**NOT INCLUDED DIY VERSION**)
+\* Among consumer GeForce cards as of August 2025, the RTX 5090 / 5090 D (32GB variants) provided 32GB; workstation GPUs also offered 32GB or more. (**NOT INCLUDED DIY VERSION**)
 
 ## For Mac (M series Pro/Max/Ultra) <br> NVIDIA WORKSTATION <br> GPU Server
 
-### Hemers-4-70B (Llama 3.1 70B) (GGUF)
+### Hermes-4-70B (Llama 3.1 70B) (GGUF)
 
 | 量化<br>Quantization | 模型文件大小<br>Model file size | 
 |---|---:|
@@ -187,23 +187,23 @@ flowchart TD
 > 同一量化在不同模型/任务上可能有差异。
 > `_K` 为更先进的 K 类量化；`_S/_M` 为不同“混合策略”，一般 `_M` 质量高于 `_S`。
 
-| 量化类型 | 理论 bpw* | 相对质量（对比 FP16） | 典型使用场景 / 建议 | 备注 |
+| 量化类型 | 张量 bpw* | 相对质量（对比 FP16） | 典型使用场景 / 建议 | 备注 |
 |---|---:|---|---|---|
-| **Q8_0** | ≈ 8.0 | 最高（接近 FP16） | VRAM 充足、要尽量贴近原精度或做严谨评测 | 属于“旧法（legacy）”，但质量最高的量化档，相较FP16基本没有质量下降 |
+| **Q8_0** | 8.5 | 最高（接近 FP16） | VRAM 充足、要尽量贴近原精度或做严谨评测 | 属于“旧法（legacy）”，但质量最高的量化档，相较FP16基本没有质量下降 |
 | **Q6_K** | 6.5625 | 很高（接近 Q8_0） | 追求高质量且希望显存更省 | K-Quant，质量/体积效率优于同位数的旧法 |
-| **Q5_K_M** | 5.5 | 较高 | 5-bit 档的通用首选；综合部署的“甜点位” | `_M` 较 `_S` 更注重质量 |
-| **Q5_0** | ≈ 5.0 | 中等—较高 | 仅在兼容旧工作流时考虑(相对更高量化） | 旧法，质量通常逊于 Q5_K_ |
-| **Q4_K_M** | 4.5 | 中等（**4-bit 中**质量最佳之一） | 显存较紧张但仍需可用质量；常见平衡点 | 社区普遍认为 **4-bit**内首选|
-| **Q4_K_S** | ≈ 4.5 | 中等偏下（低于 `_M`） | 更追求速度/更小体积时的 4-bit 选项 | `_S` 为更激进混合，质量略降 |
-| **Q4_0** | ≈ 4.0 | 中等—较低 | 仅做兼容/对比用途 | 旧法（legacy），质量较低，通常不再推荐* |
-| **Q3_K_M** | 3.4375 | 较低 | 极限内存或边缘设备权衡 | 质量明显劣化，不推荐 |
+| **Q5_K_M** | 5.5 (base)* | 较高 | 5-bit 档的通用首选；综合部署的“甜点位” | `_M` 较 `_S` 更注重质量 |
+| **Q5_0** | 5.5 | 中等—较高 | 仅在兼容旧工作流时考虑(相对更高量化） | 旧法，质量通常逊于 Q5_K_ |
+| **Q4_K_M** | 4.5 (base)* | 中等（**4-bit 中**质量最佳之一） | 显存较紧张但仍需可用质量；常见平衡点 | 社区普遍认为 **4-bit**内首选|
+| **Q4_K_S** | 4.5 (base)* | 中等偏下（低于 `_M`） | 更追求速度/更小体积时的 4-bit 选项 | `_S` 为更激进混合，质量略降 |
+| **Q4_0** | 4.5 | 中等—较低 | 仅做兼容/对比用途 | 旧法（legacy），质量较低，通常不再推荐* |
+| **Q3_K_M** | 3.4375 (base)* | 较低 | 极限内存或边缘设备权衡 | 质量明显劣化，不推荐 |
 
 具体技术文章
 > [**GGUF 测试**](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [**Unsloth Dynamic 2.0 GGUFs**](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw（bits per weight）为官方/文档给出的近似或精确数值；部分旧法（如 Q4_0/Q5_0）不明确给出额外开销，表中以“≈”表示。*<br>
-\* *特殊情况：Gemma 3 12B Instruct QAT 虽为q4_0量化，但量化感知训练（Quantization-Aware Training, QAT）使其质量和速度远超q4档位<br> 
+\* *bpw（bits per weight）包含量化块的元数据。_K_S/_K_M 为混合量化方案，表中数值为对应 Q3_K/Q4_K/Q5_K 基础张量类型的 bpw，不是整个模型的固定平均值。其他张量类型与 GGUF 元数据也会影响文件大小。参见 [GGML 量化块定义](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h)及[量化方案](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/quantize.cpp)。*<br>
+\* *特殊情况：Gemma 3 12B Instruct QAT 虽为q4_0量化，但量化感知训练（Quantization-Aware Training, QAT）可改善相较普通训练后 Q4 量化的质量；推理速度则取决于量化格式和后端。*<br> 
 
 </details>
 
@@ -212,20 +212,20 @@ flowchart TD
 > The same quant level can vary by model/task.
 > `_K` denotes newer K-quant; `_S/_M` are mixed strategies—`_M` is usually higher quality than `_S`.
 
-| Quantization | Theoretical bpw* | Relative quality (vs FP16) | Typical use / advice | Notes |
+| Quantization | Tensor bpw* | Relative quality (vs FP16) | Typical use / advice | Notes |
 |---|---:|---|---|---|
-| **Q8_0** | ≈ 8.0 | Highest (near FP16) | When VRAM is plenty and you want FP16-like fidelity or rigorous evals | “Legacy” method but the highest-quality quant; negligible drop vs FP16 |
+| **Q8_0** | 8.5 | Highest (near FP16) | When VRAM is plenty and you want FP16-like fidelity or rigorous evals | “Legacy” method but the highest-quality quant; negligible drop vs FP16 |
 | **Q6_K** | 6.5625 | Very high (near Q8_0) | Aim for very high quality while saving some VRAM | K-Quant; better quality/size than same-bit legacy |
-| **Q5_K_M** | 5.5 | High | A great 5-bit default; deployment “sweet spot” | `_M` prioritizes quality over `_S` |
-| **Q5_0** | ≈ 5.0 | Medium–High | Consider only for old workflows | Legacy; usually worse than Q5_K_* |
-| **Q4_K_M** | 4.5 | Medium (one of the best among many 4-bit options) | Tight VRAM yet usable quality; common balance | Often the 4-bit sweet spot |
-| **Q4_K_S** | ≈ 4.5 | Medium (lower than `_M`) | When you need speed/smaller size in 4-bit | More aggressive mix, slight quality drop |
-| **Q4_0** | ≈ 4.0 | Medium–Low | Compatibility/contrast only | Legacy; generally not recommended* |
-| **Q3_K_M** | 3.4375 | Low | Low memory/edge devices | Noticeable degradation; not recommended |
+| **Q5_K_M** | 5.5 (base)* | High | A great 5-bit default; deployment “sweet spot” | `_M` prioritizes quality over `_S` |
+| **Q5_0** | 5.5 | Medium–High | Consider only for old workflows | Legacy; usually worse than Q5_K_* |
+| **Q4_K_M** | 4.5 (base)* | Medium (one of the best among many 4-bit options) | Tight VRAM yet usable quality; common balance | Often the 4-bit sweet spot |
+| **Q4_K_S** | 4.5 (base)* | Medium (lower than `_M`) | When you need speed/smaller size in 4-bit | More aggressive mix, slight quality drop |
+| **Q4_0** | 4.5 | Medium–Low | Compatibility/contrast only | Legacy; generally not recommended* |
+| **Q3_K_M** | 3.4375 (base)* | Low | Low memory/edge devices | Noticeable degradation; not recommended |
 
 Further reading: 
 > [**GGUF Test**](https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9) <Br>
 > [**Unsloth Dynamic 2.0 GGUFs**](https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs) <Br>
 
-\* *bpw (bits per weight) are approximate/official numbers; some legacy formats (Q4_0/Q5_0) have extra overhead not precisely specified—shown as “≈”.*<br>
-\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) makes its quality/speed far above typical q4.*<br>
+\* *bpw (bits per weight) includes block metadata. For mixed _K_S/_K_M recipes, the listed value is the underlying Q3_K/Q4_K/Q5_K tensor type, not a fixed whole-model average. Other tensor types and GGUF metadata affect file size. See [GGML block definitions](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h) and [quantization recipes](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/quantize.cpp).*<br>
+\* *Special case: Gemma 3 12B Instruct QAT is q4_0, but quantization-aware training (QAT) can improve quality relative to conventional post-training Q4 quantization; speed depends on the inference format and backend.*<br>

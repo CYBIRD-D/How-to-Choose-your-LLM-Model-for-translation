@@ -9,7 +9,7 @@ Use LM STUDIO as an example
 </p>
 
 ### Context Length
-“Context length” means the maximum number of **tokens** the model can “see” in a single forward/decoding pass (input + intermediate cache + generated history).
+“Context length” means the maximum number of **tokens** the model can “see” in a single forward/decoding pass (input + generated history).
 
 - A token ≠ a character/word. A rough rule of thumb in English: 
   - **1 token ≈ 4 characters ≈ 0.75 words** (varies by language).
@@ -35,10 +35,10 @@ In LM Studio, this is the number of CPU worker threads allocated to model infere
 
 ### Evaluation Batch Size (n_batch)
 **Definition**: Evaluation batch size / `evalBatchSize` is how many input tokens are fed to the model and computed **in parallel** in one forward pass.
-- Increasing it typically better utilizes parallel compute, improving **throughput/prefill speed**; the trade-off is higher VRAM/RAM use. Semantics/results do not change with batch size—only speed and resource usage do.
+- Increasing it typically better utilizes parallel compute, improving **throughput/prefill speed**; the trade-off is higher VRAM/RAM use. Batch size mainly affects speed and resource usage; numerical differences can still affect exact outputs.
 
-- **Relation to llama.cpp**: LM Studio is based on llama.cpp. In llama.cpp, `n_batch` (logical batch size) ≈ `evalBatchSize` here. The backend may further split into **`n_ubatch` (micro-batches)** to fit VRAM/RAM, so even if you set `evalBatchSize` high, it may still run in chunks. Hence **raising it doesn’t necessarily yield linear speedups**.
-> Start conservatively (512 is a safe starting point on many machines). Watch tokens/s (generation speed) and responsiveness, then double gradually (512→1024→2048…).
+- **Relation to llama.cpp**: This applies to LM Studio's llama.cpp backend (Apple Silicon also supports [MLX](https://lmstudio.ai/docs/app)). In llama.cpp, `n_batch` (logical batch size) ≈ `evalBatchSize` here. The backend may further split into **`n_ubatch` (micro-batches)** to fit VRAM/RAM, so even if you set `evalBatchSize` high, it may still run in chunks. Hence **raising it doesn’t necessarily yield linear speedups**.
+> Start conservatively (512 is a safe starting point on many machines). Watch prompt-processing tokens/s (prefill speed) and responsiveness, then double gradually (512→1024→2048…).
 
 ### RoPE Frequency Base
 Adjusts the base frequency of Rotary Position Embeddings (RoPE). This advanced setting affects how positional information is encoded. Increasing it is sometimes used to maintain stability at longer contexts (the exact limit depends on model/implementation).
@@ -60,13 +60,13 @@ Memory-maps weights from disk on demand, which often **speeds up loading and red
 - LM Studio provides this toggle; llama.cpp uses mmap by default and allows disabling it as needed.
 
 ### Seed
-Controls randomness in sampling to reproduce results; setting a fixed value makes the same prompt produce identical outputs under the same parameters.
+Controls randomness in sampling to reproduce results; a fixed value helps reproduce outputs, but backend, parallelism and floating-point differences can still affect exact results.
 
-### Flash Attention (experimental/optional)
+### Flash Attention (optional)
 **Definition**: Flash Attention (FA) is an I/O-aware, **exact** attention implementation. By tiling Q·Kᵀ → softmax → ·V on the GPU and keeping intermediates in on-chip SRAM, it drastically reduces HBM (VRAM) traffic and intermediate activations, thus significantly accelerating long sequences/high throughput without approximation.
 - Official docs: **Enabling it can reduce memory usage and speed up generation, especially for long sequences.**
 
-- FA is available on CUDA and Metal backends; community discussions also confirm this (SYCL/ROCm are still in progress/partial). Therefore, NVIDIA and Mac (M-series) users benefit the most.
+- The [llama.cpp feature matrix](https://github.com/ggml-org/llama.cpp/wiki/Feature-matrix) lists Flash Attention support for CUDA, Metal, ROCm, Vulkan and CPU (AVX/AVX2 and ARM NEON); SYCL support is not confirmed there. Availability depends on the model, hardware and backend version.
 
 ### K Cache Quantization Type (experimental)
 Selects the storage precision/quantization format for the K (Key) cache in attention (corresponds to `type_k`/ggml type in implementations). Quantizing the KV cache can noticeably reduce RAM/VRAM usage with minimal quality loss and sometimes speed benefits; availability and stability vary by backend/hardware.
@@ -77,8 +77,8 @@ Same idea but for the V (Value) cache (implementation field `type_v`). Quantizin
 - Because model quantization is involved, **if you’re not sure, don’t touch this**.
 
 ### Speculative Decoding [LM Studio Article](https://lmstudio.ai/blog/lmstudio-v0.3.10)  
-In LM Studio, Speculative Decoding accelerates inference by running two models: a smaller, faster **draft model** first proposes a span of candidate tokens in parallel, then the larger **main model** quickly verifies them and accepts only those that match what it would have generated anyway—thus **improving speed without changing the output distribution/quality**.
-- The draft model predicts several upcoming tokens at once; the main model computes distributions at those positions in parallel. If they match, the whole span is accepted; otherwise it rolls back to the first mismatch and continues normal decoding. After accepting the last draft token, the main model emits **one extra token** to ensure an unbiased distribution.
+In LM Studio, Speculative Decoding accelerates inference by running two models: a smaller, faster **draft model** first proposes a span of candidate tokens in parallel, then the larger **main model** quickly verifies candidates according to the target model's decoding rule—thus **improving speed without changing the output distribution/quality**.
+- The draft model proposes several tokens; the main model evaluates them in parallel. In greedy decoding, candidates are accepted while they match the target's choices. In [standard speculative sampling](https://proceedings.mlr.press/v202/leviathan23a.html), candidates are accepted probabilistically using the draft and target distributions; rejection triggers sampling from a corrected distribution. When all candidates are accepted, the target may emit an additional token. This preserves the target distribution, not necessarily identical sampled text.
   - **Compatibility**: the draft model should share a sufficiently consistent vocabulary/tokenizer with the main model. LM Studio auto-checks this and indicates valid pairings in the UI.
   
 - **Pairing tips**: Prefer a smaller model from the **same family** as the draft, for example:  
