@@ -61,16 +61,15 @@ But LLMs are clearly stronger in several important areas, especially: <br>
 
  For VN translation (or any task where context matters), LLMs often **feel better overall** than traditional NMT.
 
-    They can understand your prompts/instructions (depending on the model) and adjust translation accordingly.
-    
-    Traditional NMT usually cannot handle pronouns correctly even with a dictionary, because it does not truly “understand” context.
+ `They can understand your prompts/instructions (depending on the model) and adjust translation accordingly.` <Br>
+ `Traditional NMT usually cannot handle pronouns correctly even with a dictionary, because it does not truly “understand” context.`
     
   - LLMs can read explanations like:<br>
     `James: A man's name`
 
-  and treat that as context, so later they are more likely to use **“he”** instead of **“she”**.
-
-    You can also control style via prompt (formal, casual, cute, etc.), depending on the model’s ability.
+  and treat that as context, so later they are more likely to use **“he”** instead of **“she”**.  
+  
+   `You can also control style via prompt (formal, casual, cute, etc.), depending on the model’s ability.`
 
 - **Cross-lingual ability**<br>
   Because modern LLMs are pretrained on large multilingual datasets, newer models usually:
