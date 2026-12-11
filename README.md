@@ -38,6 +38,8 @@ Learn how to choose, deploy and optimize LLMs for visual novels (VN), games, nov
 
 If this guide helps, consider giving the repository a star.
 
+> For GGUF / MLX, memory estimation and MoE offload, see the [practical quantization and memory guide](OtherModels_gguf.md#practical-quantization-and-memory-guide).
+
 ## What are LLMs good at?
 Compared with traditional Neural Machine Translation (NMT — classic seq2seq / Transformer models trained only for translation),    
 LLMs are not better at everything. <br>
